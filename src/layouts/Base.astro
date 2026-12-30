@@ -1,0 +1,56 @@
+---
+import '@fontsource-variable/outfit';
+import '../styles/global.css';
+import simbolo from '../assets/marca/simbolo-blanco.svg';
+
+interface Props { titulo: string; descripcion: string; indexar?: boolean }
+const { titulo, descripcion, indexar = true } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/og.png', Astro.site);
+const inicio = Astro.url.pathname === '/' ? '' : '/';
+---
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#05070f" />
+    {indexar ? <link rel="canonical" href={canonica} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PA" />
+    <meta property="og:site_name" content="Orkhe" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header>
+      <nav class="ancho" aria-label="Principal">
+        <a class="marca" href="/"><img src={simbolo.src} alt="" width="38" height="38" />Orkhe</a>
+        <ul>
+          <li><a href={`${inicio}#funciones`}>Funciones</a></li>
+          <li><a href={`${inicio}#seguridad`}>Seguridad</a></li>
+          <li><a href={`${inicio}#preguntas`}>Preguntas</a></li>
+          <li><a href="https://orkhe.com/login">Entrar al sistema</a></li>
+        </ul>
+        <a class="boton" href={`${inicio}#contacto`}>Pedir demostración</a>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="oscuro">
+      <div class="ancho">
+        <p>Desarrollado por Kosmos Development</p>
+        <p><a href="/privacidad/">Aviso de privacidad</a> <a href="https://orkhe.com/login">Entrar al sistema</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

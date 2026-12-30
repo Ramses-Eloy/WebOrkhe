@@ -1,0 +1,23 @@
+{
+  "name": "orkhe-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "test": "node --test",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/outfit": "^6.0.1",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

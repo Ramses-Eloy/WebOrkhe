@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import tablero from '../assets/pantallas/01-tablero.png';
+import cliente from '../assets/pantallas/04-ficha-cliente.png';
+import renovaciones from '../assets/pantallas/07-renovaciones.png';
+import cobranza from '../assets/pantallas/14-cobranza-cuotas.png';
+import comisiones from '../assets/pantallas/21-comisiones.png';
+import reportes from '../assets/pantallas/26-reportes.png';
+
+const claveTurnstile = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+if (!claveTurnstile) throw new Error('Falta PUBLIC_TURNSTILE_SITE_KEY (ver .env.example)');
+
+const problemas = [
+  ['Renovaciones olvidadas', 'Una póliza vence y nadie se entera a tiempo.', 'Orkhe muestra qué vence en los próximos 30, 60 y 90 días, y cuáles quedaron sin decisión.'],
+  ['Cobros sin seguimiento', 'No está claro quién pagó, quién debe y desde cuándo.', 'Ves las cuotas vencidas, las que están por vencer y las pagadas en el mes.'],
+  ['Información dispersa', 'Los datos viven en hojas de cálculo, carpetas y correos distintos.', 'Cliente, pólizas, siniestros y documentos quedan en un mismo lugar.'],
+];
+
+const funciones = [
+  { titulo: 'Renovaciones a la vista', texto: 'Cada póliza por vencer aparece con su fecha, su prima y el seguimiento que lleva. Se renueva o se marca como no renovada.', img: renovaciones, alt: 'Lista de pólizas por renovar, con vencimiento, cliente, prima y seguimiento' },
+  { titulo: 'Cobros con seguimiento', texto: 'Cuotas, recibos y facturas internas, y las remesas a las aseguradoras.', img: cobranza, alt: 'Pantalla de cobranza con cuotas vencidas, por vencer y pagadas' },
+  { titulo: 'Clientes y pólizas', texto: 'La ficha de cada cliente reúne sus pólizas, sus siniestros y su próximo vencimiento. Desde ahí le das acceso al portal del cliente.', img: cliente, alt: 'Ficha de un cliente con prima, pólizas vigentes y acceso al portal' },
+  { titulo: 'Comisiones claras', texto: 'Cuánto está por cobrar, cuánto se espera este mes y cuánto ya entró, por aseguradora.', img: comisiones, alt: 'Comisiones pendientes y cobradas por aseguradora' },
+  { titulo: 'Reportes en PDF y Excel', texto: 'Producción, cartera, cobros, comisiones y siniestros, listos para descargar.', img: reportes, alt: 'Catálogo de reportes agrupados por tema' },
+];
+
+const demas = [
+  ['Siniestros', 'El estado de cada caso.'],
+  ['Documentos', 'Los archivos de la agencia en el sistema.'],
+  ['Contabilidad', 'Las cuentas de la agencia en el mismo lugar.'],
+  ['Usuarios con permisos', 'Cada persona entra con su usuario.'],
+  ['Portal del cliente', 'Tus clientes ven sus pólizas, pagos y siniestros.'],
+];
+
+const preguntas = [
+  ['¿Qué es Orkhe?', 'Un sistema para corredores de seguros en Panamá. Reúne clientes, pólizas, renovaciones, cobros, comisiones y siniestros.'],
+  ['¿Cómo se pasa la información que ya tengo?', 'Kosmos Development la carga junto con tu agencia desde archivos CSV con plantillas. El sistema revisa los errores antes de guardar.'],
+  ['¿Y si hoy uso otro sistema?', 'Se evalúa caso por caso. Cuéntanos cuál usas al pedir la demostración.'],
+  ['¿Otra agencia puede ver mis datos?', 'No. Cada agencia ve solo sus propios datos.'],
+  ['¿Puedo controlar quién entra en mi agencia?', 'Sí. Cada persona tiene su usuario, con permisos.'],
+  ['¿Mis clientes pueden consultar sus pólizas?', 'Sí, en el portal del cliente, donde ven sus pólizas, pagos y siniestros.'],
+  ['¿Orkhe emite facturas fiscales?', 'No. Genera recibos y facturas internas; no reemplaza la facturación fiscal de la DGI.'],
+];
+---
+<Base titulo="Orkhe | Sistema para corredores de seguros en Panamá" descripcion="Pólizas, renovaciones, cobros y comisiones de tu agencia de seguros en un solo sistema. Pide una demostración.">
+  <div class="oscuro portada">
+    <section class="ancho heroe">
+      <div>
+        <h1>Tu agencia, en orden desde el origen.</h1>
+        <p class="entrada">Pólizas, renovaciones, cobros y comisiones en un solo sistema para corredores de seguros.</p>
+        <p class="acciones">
+          <a class="boton oro" href="#contacto">Pedir demostración</a>
+          <a class="boton" href="https://orkhe.com/login">Entrar al sistema</a>
+        </p>
+      </div>
+      <div class="orbita" aria-hidden="true">
+        <i></i><i></i><i></i><b></b>
+        <span>Póliza<small>Vigente hasta marzo</small></span>
+        <span>Renovación<small>Vence en 8 días</small></span>
+        <span>Cobro<small>B/. 45.00 recibido</small></span>
+        <span>Siniestro<small>En trámite</small></span>
+      </div>
+    </section>
+    <figure class="ancho">
+      <a href={tablero.src}><Image class="captura" src={tablero} alt="Tablero de Orkhe con pólizas vigentes, renovaciones, comisiones y producción del mes" widths={[480, 800, 1152, 1440]} sizes="(min-width: 75rem) 72rem, 94vw" loading="eager" fetchpriority="high" /></a>
+      <figcaption>Pantallas con datos ficticios.</figcaption>
+    </figure>
+  </div>
+
+  <section class="ancho bloque" aria-labelledby="t-problemas">
+    <h2 id="t-problemas">Lo que se le escapa a una agencia</h2>
+    <div class="problemas">
+      {problemas.map(([titulo, dolor, solucion]) => (
+        <div><h3>{titulo}</h3><p>{dolor}</p><p class="solucion">{solucion}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="ancho bloque" id="funciones" aria-labelledby="t-funciones">
+    <h2 id="t-funciones">Funciones</h2>
+    {funciones.map(({ titulo, texto, img, alt }) => (
+      <article class="funcion">
+        <div><h3>{titulo}</h3><p>{texto}</p></div>
+        <a href={img.src}><Image class="captura" src={img} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 44rem, 94vw" /></a>
+      </article>
+    ))}
+    <h3 class="tambien">También incluye</h3>
+    <dl class="demas">
+      {demas.map(([nombre, texto]) => (<div><dt>{nombre}</dt><dd>{texto}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="ancho bloque" id="cambio" aria-labelledby="t-cambio">
+    <h2 id="t-cambio">Cómo pasas tu información a Orkhe</h2>
+    <p class="intro">No lo haces por tu cuenta: Kosmos Development trabaja la carga con tu agencia.</p>
+    <ol class="pasos">
+      <li><h3>Llenar las plantillas</h3><p>Los datos se ordenan en archivos CSV con las plantillas de Orkhe.</p></li>
+      <li><h3>Cargar los archivos</h3><p>Clientes, pólizas, siniestros, pagos y comisiones.</p></li>
+      <li><h3>Revisar antes de guardar</h3><p>El sistema señala los errores para corregirlos antes de guardar nada.</p></li>
+    </ol>
+    <p>Si vienes de otro sistema, lo evaluamos caso por caso.</p>
+  </section>
+
+  <section class="oscuro seguridad" id="seguridad" aria-labelledby="t-seguridad">
+    <div class="ancho bloque">
+      <h2 id="t-seguridad">Cada agencia ve solo sus datos</h2>
+      <p class="entrada">La información de tu agencia está separada de la de las demás. Dentro de tu equipo, cada persona entra con su usuario y sus permisos.</p>
+    </div>
+  </section>
+
+  <section class="ancho bloque angosto" id="preguntas" aria-labelledby="t-preguntas">
+    <h2 id="t-preguntas">Preguntas frecuentes</h2>
+    {preguntas.map(([pregunta, respuesta]) => (
+      <details><summary>{pregunta}</summary><p>{respuesta}</p></details>
+    ))}
+  </section>
+
+  <section class="oscuro contacto" id="contacto" aria-labelledby="t-contacto">
+    <div class="ancho bloque dos">
+      <div>
+        <h2 id="t-contacto">Pide una demostración</h2>
+        <p class="entrada">Déjanos tus datos y te escribimos para mostrarte Orkhe.</p>
+      </div>
+      <form id="formulario" action="/api/contacto" method="post">
+        <label>Tu nombre<input name="nombre" autocomplete="name" maxlength="100" required /></label>
+        <label>Nombre de la agencia<input name="agencia" autocomplete="organization" maxlength="120" required /></label>
+        <label>Correo<input name="correo" type="email" autocomplete="email" maxlength="200" required /></label>
+        <label>Teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" maxlength="30" /></label>
+        <label>Mensaje (opcional)<textarea name="mensaje" rows="4" maxlength="2000"></textarea></label>
+        <label class="trampa" aria-hidden="true">No llenar<input name="sitio" tabindex="-1" autocomplete="off" /></label>
+        <div class="cf-turnstile" data-sitekey={claveTurnstile} data-theme="dark" data-language="es" data-size="flexible"></div>
+        <p>Usaremos estos datos para responder tu solicitud. <a href="/privacidad/">Aviso de privacidad</a>.</p>
+        <button class="boton oro" type="submit">Enviar solicitud</button>
+        <p id="estado" role="status"></p>
+        <noscript><p>Activa JavaScript para enviar el formulario.</p></noscript>
+      </form>
+    </div>
+  </section>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" is:inline async defer></script>
+  <script>
+    const formulario = document.querySelector<HTMLFormElement>('#formulario')!;
+    const estado = document.querySelector('#estado')!;
+    const boton = formulario.querySelector('button')!;
+
+    formulario.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      boton.disabled = true;
+      estado.textContent = 'Enviando…';
+      try {
+        const respuesta = await fetch(formulario.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(formulario))),
+        });
+        estado.textContent = (await respuesta.json()).mensaje;
+        if (respuesta.ok) formulario.reset();
+      } catch {
+        estado.textContent = 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.';
+      }
+      (window as any).turnstile?.reset();
+      boton.disabled = false;
+    });
+  </script>
+</Base>

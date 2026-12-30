@@ -1,0 +1,2 @@
+# Secreto de Turnstile (el de ejemplo es el de pruebas de Cloudflare)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
