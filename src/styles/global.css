@@ -70,18 +70,10 @@ figcaption { margin-top: 1rem; font-size: 1rem; color: #9aa5c8; text-align: cent
   .funcion:nth-of-type(even) { grid-template-columns: 2fr 1fr; }
   .funcion:nth-of-type(even) > div { order: 1; }
 }
-.tambien { margin-top: 6rem; }
-.demas { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2rem; }
-.demas > div { border-top: 1px solid var(--linea); padding-block: 1.25rem; }
-dt { font-weight: 600; }
-dd { margin: 0; }
 
 .intro { margin-bottom: 3rem; }
-.pasos { counter-reset: paso; margin-bottom: 1.5rem; }
-.pasos li { counter-increment: paso; position: relative; padding: 0 0 2.5rem 4rem; }
-.pasos li::before { content: counter(paso); position: absolute; left: 0; top: -.4rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--oro); display: grid; place-items: center; font-weight: 600; background: #fff; }
-.pasos li:not(:last-child)::after { content: ''; position: absolute; left: 1.2rem; top: 2.3rem; bottom: .6rem; width: 2px; background: var(--linea); }
-.pasos li:first-child::before { background: var(--oro); color: var(--noche); }
+.modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2.5rem 2rem; }
+.modulos li { border-top: 1px solid var(--linea); padding-block: .6rem; }
 
 .seguridad { text-align: center; }
 .seguridad .entrada { margin-inline: auto; max-width: 46ch; }

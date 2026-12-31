@@ -25,12 +25,11 @@ const funciones = [
   { titulo: 'Reportes en PDF y Excel', texto: 'Producción, cartera, cobros, comisiones y siniestros, listos para descargar.', img: reportes, alt: 'Catálogo de reportes agrupados por tema' },
 ];
 
-const demas = [
-  ['Siniestros', 'El estado de cada caso.'],
-  ['Documentos', 'Los archivos de la agencia en el sistema.'],
-  ['Contabilidad', 'Las cuentas de la agencia en el mismo lugar.'],
-  ['Usuarios con permisos', 'Cada persona entra con su usuario.'],
-  ['Portal del cliente', 'Tus clientes ven sus pólizas, pagos y siniestros.'],
+const modulos = [
+  ['Principal', ['Tablero', 'Mi día', 'Clientes', 'Pólizas', 'Renovaciones']],
+  ['Ventas', ['Bandeja de entrada', 'Avisos a clientes', 'Qué ofrecer', 'Cotizaciones', 'Metas de ventas']],
+  ['Operaciones', ['Facturas internas', 'Cobranza', 'Caja', 'Remesas', 'Convenios', 'Morosidad', 'Comisiones', 'Siniestros', 'Documentos', 'Correspondencia']],
+  ['Gestión', ['Contabilidad', 'Reportes en PDF y Excel', 'Usuarios con permisos', 'Bitácora', 'Portal del cliente']],
 ];
 
 const preguntas = [
@@ -85,21 +84,16 @@ const preguntas = [
         <a href={img.src}><Image class="captura" src={img} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 44rem, 94vw" /></a>
       </article>
     ))}
-    <h3 class="tambien">También incluye</h3>
-    <dl class="demas">
-      {demas.map(([nombre, texto]) => (<div><dt>{nombre}</dt><dd>{texto}</dd></div>))}
-    </dl>
   </section>
 
-  <section class="ancho bloque" id="cambio" aria-labelledby="t-cambio">
-    <h2 id="t-cambio">Cómo pasas tu información a Orkhe</h2>
-    <p class="intro">No lo haces por tu cuenta: Kosmos Development trabaja la carga con tu agencia.</p>
-    <ol class="pasos">
-      <li><h3>Llenar las plantillas</h3><p>Los datos se ordenan en archivos CSV con las plantillas de Orkhe.</p></li>
-      <li><h3>Cargar los archivos</h3><p>Clientes, pólizas, siniestros, pagos y comisiones.</p></li>
-      <li><h3>Revisar antes de guardar</h3><p>El sistema señala los errores para corregirlos antes de guardar nada.</p></li>
-    </ol>
-    <p>Si vienes de otro sistema, lo evaluamos caso por caso.</p>
+  <section class="ancho bloque" id="modulos" aria-labelledby="t-modulos">
+    <h2 id="t-modulos">Elige los módulos que necesitas</h2>
+    <p class="intro">Estos son los módulos de Orkhe. Cada agencia elige los suyos según sus necesidades.</p>
+    <div class="modulos">
+      {modulos.map(([grupo, nombres]) => (
+        <div><h3>{grupo}</h3><ul>{(nombres as string[]).map((nombre) => <li>{nombre}</li>)}</ul></div>
+      ))}
+    </div>
   </section>
 
   <section class="oscuro seguridad" id="seguridad" aria-labelledby="t-seguridad">
